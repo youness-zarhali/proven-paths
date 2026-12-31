@@ -1,0 +1,15 @@
+# Copy to terraform.tfvars, or pass one of envs/*.tfvars with -var-file.
+
+region = "eu-west-3"
+
+lab_tags = {
+  owner        = "your-name"
+  delete_after = "2026-01-31"
+}
+
+nat_layout = "single" # single | per_az | regional
+
+# Simulate the loss of AZ a: routes through its NAT gateway disappear.
+failed_azs = []
+
+# vpc_cidr = "10.0.0.0/16"

@@ -1,0 +1,44 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    ":semanticCommits",
+    "helpers:pinGitHubActionDigests"
+  ],
+  "timezone": "Europe/Paris",
+  "schedule": ["before 9am on monday"],
+  "labels": ["dependencies"],
+  "pre-commit": {
+    "enabled": true
+  },
+  "packageRules": [
+    {
+      "description": "Actions stay pinned to a commit SHA with the version as a comment",
+      "matchManagers": ["github-actions"],
+      "groupName": "GitHub Actions",
+      "semanticCommitType": "ci"
+    },
+    {
+      "description": "Tools pinned in .tool-versions, used locally and in CI",
+      "matchManagers": ["asdf"],
+      "groupName": "tools",
+      "semanticCommitType": "build"
+    },
+    {
+      "matchManagers": ["pre-commit"],
+      "groupName": "pre-commit hooks",
+      "semanticCommitType": "build"
+    },
+    {
+      "description": "AWS provider in the experiments' lock files; run make lock for the live units",
+      "matchManagers": ["terraform"],
+      "groupName": "Terraform providers",
+      "semanticCommitType": "build"
+    },
+    {
+      "description": "Major upgrades (Terraform, AWS provider 7, tools) wait for approval on the dependency dashboard",
+      "matchUpdateTypes": ["major"],
+      "dependencyDashboardApproval": true
+    }
+  ]
+}

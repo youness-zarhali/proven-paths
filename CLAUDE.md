@@ -41,9 +41,10 @@ One-way doors need an ADR and a human decision: the CIDR plan, a breaking change
 make ci           # fmt, validate, plan-only tests, tflint, checkov, docs-check, Terragrunt validate: no AWS calls
 make docs         # regenerate README reference sections (between the TF_DOCS markers)
 make tg-validate  # every live unit offline: mocked dependencies, no backend
+make lock         # refresh every provider lock file (4 platforms); run after Renovate bumps the AWS provider
 ```
 
-Tool versions come from `.tool-versions` (asdf). Lock files are committed for root modules (experiments, live units), never for `modules/`. Every checkov skip carries its reason inline: `#checkov:skip=ID:why`, and the reason must be true.
+Tool versions come from `.tool-versions` (asdf); Renovate updates them, the SHA-pinned actions, the pre-commit hooks and the providers, never by hand. Lock files are committed for root modules (experiments, live units), never for `modules/`. Every checkov skip carries its reason inline: `#checkov:skip=ID:why`, and the reason must be true.
 
 ## Known traps
 

@@ -1,0 +1,4 @@
+# Every change is reviewed by the maintainer; decisions and the IP plan explicitly so.
+*                 @youness-zarhali
+/docs/adr/        @youness-zarhali
+/live/ip-plan.hcl @youness-zarhali

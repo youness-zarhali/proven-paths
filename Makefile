@@ -5,12 +5,24 @@
 TF_DIRS   := $(sort $(dir $(wildcard modules/*/*/versions.tf experiments/*/providers.tf)))
 TEST_DIRS := $(sort $(patsubst %/tests/,%/,$(dir $(wildcard modules/*/*/tests/*.tftest.hcl experiments/*/tests/*.tftest.hcl))))
 
-.PHONY: tools ci fmt fmt-check validate test lint scan docs docs-check tg-fmt-check tg-validate
+.PHONY: tools lock ci fmt fmt-check validate test lint scan docs docs-check tg-fmt-check tg-validate
 
 # Tool versions come from .tool-versions (asdf, or mise which reads the same file).
 tools:
 	cut -d" " -f1 .tool-versions | xargs -n1 asdf plugin add 2>/dev/null || true
 	asdf install
+
+# Refresh every provider lock file (experiments and live units) for macOS and Linux, amd64 and arm64.
+# Renovate updates the experiments; the live units have no .tf file, so run this after a provider bump.
+LOCK_PLATFORMS := -platform=darwin_arm64 -platform=darwin_amd64 -platform=linux_amd64 -platform=linux_arm64
+TG_LOCK        := PROVEN_PATHS_OFFLINE=true PROVEN_PATHS_STATE_BUCKET=offline TG_NO_AUTO_INIT=true TG_NON_INTERACTIVE=true
+
+lock:
+	@for d in $(sort $(dir $(wildcard experiments/*/providers.tf))); do \
+		terraform -chdir=$$d init -upgrade -backend=false -input=false >/dev/null && terraform -chdir=$$d providers lock $(LOCK_PLATFORMS) >/dev/null || exit 1; \
+	done
+	cd live && $(TG_LOCK) terragrunt run --all --log-level error -- init -upgrade -backend=false -input=false >/dev/null
+	cd live && $(TG_LOCK) terragrunt run --all --log-level error -- providers lock $(LOCK_PLATFORMS) >/dev/null
 
 ci: fmt-check validate test lint scan docs-check tg-fmt-check tg-validate
 

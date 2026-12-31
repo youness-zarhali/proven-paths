@@ -1,0 +1,29 @@
+# Copy to terraform.tfvars and flip one experiment at a time.
+
+region            = "eu-west-3"
+create_test_hosts = true # false on LocalStack
+
+# Tags on every resource (provider default_tags). Set delete_after to the day you run it.
+lab_tags = {
+  owner        = "your-name"
+  delete_after = "2026-01-31"
+}
+
+# Optional: change the VPC ranges if the article's ones collide with your networks.
+# vpc_cidrs = {
+#   app    = "10.10.0.0/16"
+#   shared = "10.20.0.0/16"
+#   data   = "10.30.0.0/16"
+# }
+
+# Experiment 2: the forgotten return route
+create_return_routes = true
+
+# Experiment 3: the transitive shortcut (keep direct_app_data = false)
+transitive_attempt = false
+
+# Experiment 4: the fix
+direct_app_data = false
+
+# Experiment 5: overlapping CIDRs (plan must fail)
+overlap_demo = false

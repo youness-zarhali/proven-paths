@@ -1,0 +1,19 @@
+# Copy to terraform.tfvars. The plan itself needs no AWS: run `terraform test` or `terraform plan`.
+
+region = "eu-west-3"
+
+lab_tags = {
+  owner        = "your-name"
+  delete_after = "2026-01-31"
+}
+
+# VPCs to deploy: "published" (the first version) and/or "plan" (one VPC of the new plan).
+layouts = []
+
+# Experiment 4: two VPCs with the same CIDR, and a peering request between them.
+overlap_demo = false
+
+# Change the ranges if they collide with your networks.
+# env_blocks = { prod = "10.0.0.0/12", nonprod = "10.16.0.0/12", shared = "10.32.0.0/12" }
+# published  = { cidr_block = "10.0.0.0/16" }
+# overlap_cidr = "10.0.0.0/16"

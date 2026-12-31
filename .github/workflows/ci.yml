@@ -1,0 +1,31 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  terraform:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install the tools pinned in .tool-versions
+        uses: asdf-vm/actions/install@v4
+      - name: fmt, validate, plan-only tests, tflint, checkov, terraform-docs (no AWS credentials)
+        run: make ci
+        env:
+          GITHUB_TOKEN: ${{ github.token }} # tflint --init downloads the AWS ruleset from GitHub
+
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

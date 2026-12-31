@@ -1,0 +1,29 @@
+# Generates the reference part of every module and experiment README: make docs
+formatter: markdown table
+version: ">= 0.25, < 1.0"
+
+sections:
+  show: [requirements, providers, modules, resources, inputs, outputs]
+
+output:
+  file: README.md
+  mode: inject
+  template: |-
+    <!-- BEGIN_TF_DOCS -->
+    {{ .Content }}
+    <!-- END_TF_DOCS -->
+
+sort:
+  enabled: true
+  by: required
+
+settings:
+  anchor: false
+  default: true
+  escape: true
+  hide-empty: true
+  html: true
+  indent: 2
+  lockfile: false # same output locally and in CI, whatever is in .terraform/
+  required: true
+  type: true

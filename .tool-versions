@@ -1,0 +1,6 @@
+terraform 1.17.3
+terragrunt 1.2.4
+terraform-docs 0.25.1
+tflint 0.66.0
+pre-commit 4.7.0
+checkov 3.4.20

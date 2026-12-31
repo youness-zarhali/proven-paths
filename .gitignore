@@ -1,0 +1,21 @@
+# Terraform
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+terraform.tfvars
+*.auto.tfvars
+# Lock files are committed for root modules (experiments, live units), not for reusable modules
+modules/**/.terraform.lock.hcl
+
+# Raw measurement output can contain account details
+**/results/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
+
+# Terragrunt
+**/.terragrunt-cache/
